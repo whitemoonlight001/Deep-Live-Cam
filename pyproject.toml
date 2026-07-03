@@ -2,8 +2,53 @@
 target-version = "py310"
 
 [tool.ruff.lint]
-# Deterministic, low-risk rules enforced in CI. Other rules (F841, E402, F821)
-# surface real findings but require human judgement to fix safely, so they are
-# left out of the gate for now. Intentional side-effect imports should be
-# annotated with `# noqa: F401`.
-select = ["E701", "E711", "E712", "F401", "F541"]
+select = [
+    "E",
+    "F",
+    "W",
+    "C",
+    "B",
+    "I",
+    "N",
+    "R",
+    "UP",
+]
+ignore = [
+    "E501",
+    "F401",
+    "F841",
+]
+max-line-length = 120
+
+[tool.ruff.lint.per-file-ignores]
+"modules/ui.py" = ["C901"]
+"modules/processors/frame/core.py" = ["C901"]
+
+[tool.ruff.format]
+line-ending = "unix"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::FutureWarning",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deep-live-cam"
+version = "2.0.0"
+description = "Real-time face swapping application"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=3.0",
+    "ruff>=0.1.0",
+]
